@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante | Sistema de Reservas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>🍷 Restaurante El Sabor</h1>
+        <p class="lead">Sistema de reservas elegante y rápido</p>
+    </header>
+
+    <main class="main">
+
+        <!-- FORMULARIO -->
+        <section class="panel reservation-form">
+            <h2>Crear reserva</h2>
+
+            <form id="formReservation">
+
+                <div class="form-group">
+                    <label>Nombre del cliente</label>
+                    <input id="name" type="text" placeholder="Ej: Juan Pérez" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contacto (teléfono o correo)</label>
+                    <input id="contact" type="text" placeholder="Ej: 3001234567 / correo@email.com">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fecha</label>
+                        <input id="date" type="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hora</label>
+                        <input id="time" type="time" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Personas</label>
+                    <input id="people" type="number" min="1" max="20" value="2" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mesa disponible</label>
+                    <select id="table" required>
+                        <option value="">Seleccionar mesa</option>
+                        <option value="1">Mesa 1 - Ventana</option>
+                        <option value="2">Mesa 2 - Terraza</option>
+                        <option value="3">Mesa 3 - Interior</option>
+                        <option value="4">Mesa 4 - VIP</option>
+                        <option value="5">Mesa 5 - Barra</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn primary">Confirmar reserva</button>
+                    <button type="button" id="clearBtn" class="btn outline">Limpiar</button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- MESAS -->
+        <section class="panel">
+            <h2>🍽️ Estado de mesas</h2>
+            <p class="lead">Visualiza disponibilidad en tiempo real</p>
+
+            <div id="tables" class="tables"></div>
+        </section>
+
+        <!-- REPORTE -->
+        <section class="panel wide">
+            <h2>📊 Gestión de reservas</h2>
+
+            <div class="report-controls">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Desde</label>
+                        <input id="fromDate" type="date">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hasta</label>
+                        <input id="toDate" type="date">
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="btnShowReport" class="btn">Ver reservas</button>
+                    <button id="btnPreviewCsv" class="btn outline">Vista CSV</button>
+                    <button id="btnExportCsv" class="btn primary">Exportar</button>
+                </div>
+
+            </div>
+
+            <div id="reportArea" class="reportArea"></div>
+
+            <!-- CSV PREVIEW -->
+            <div id="csvPreview" class="csvPreview hidden">
+
+                <div class="csv-grid">
+
+                    <div class="csv-list">
+                        <h3>📋 Reservas</h3>
+                        <div id="csvList"></div>
+                    </div>
+
+                    <div class="csv-text">
+                        <h3>📄 Archivo CSV</h3>
+                        <pre id="csvText"></pre>
+
+                        <div class="actions">
+                            <button id="btnDownloadFromPreview" class="btn primary">Descargar</button>
+                            <button id="btnClosePreview" class="btn outline">Cerrar</button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <small>© Sistema de reservas - Restaurante El Sabor</small>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
